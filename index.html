@@ -683,12 +683,6 @@
           </p>
         </div>
       </div>
-      <div class="figure-container">
-        <center><img loading="lazy" decoding="async" src="./static/images/replay_protocols.png" alt="Two replay protocols for a T-step rollout archive" style="max-width: 70%;"></center>
-        <p class="figure-caption">
-          <strong>Two replay protocols for a $T$-step rollout archive.</strong> Both students start from $\pi_0$ and fit the saved responses by maximum likelihood without rewards. In this example, endpoint replay cycles over the final two batches to recover the performance of $\pi_T$. Trajectory replay takes one update per batch in chronological order.
-        </p>
-      </div>
       <p>
         We begin by investigating whether replaying the original RL updates can recover the training trajectory. We then develop maximum likelihood replay, study the role of the order in which the rollouts are presented, and finally investigate how much of the training history is actually needed to recover the final model's performance.
       </p>
@@ -797,11 +791,23 @@
         If the student can represent $\pi_t$, an exact population fit gives $\hat\pi_{t+1}=\pi_t$ on prompts drawn from $\rho$, placing the student one step behind the online run. At initialization, for example, the population likelihood gradient is zero because the student already matches $\pi_0$. The first RL improvement becomes visible to the student in the next batch, sampled from $\pi_1$. <em>Can a single likelihood update on each finite batch keep pace as the online policy improves?</em>
       </p>
 
-      <div class="figure-container">
-        <center><img loading="lazy" decoding="async" src="./static/images/maximum_likelihood_replay_mechanism.png" alt="Maximum likelihood replay mechanism" style="max-width: 45%;"></center>
-        <p class="figure-caption">
-          <strong>Maximum likelihood replay mechanism.</strong> The online policy $\pi_t$ (dashed vermilion) generates batch $D_t$. The student (solid blue) takes one update on $D_t$ to fit $\pi_t$, yielding $\hat\pi_{t+1}$.
-        </p>
+      <div class="analysis-columns" style="margin: 1.5rem 0;">
+        <div class="analysis-col" style="flex: 1.7;">
+          <div class="figure-container">
+            <div class="img-wrapper"><img loading="lazy" decoding="async" src="./static/images/replay_protocols.png" alt="Two replay protocols for a T-step rollout archive"></div>
+            <p class="figure-caption">
+              <strong>Two replay protocols for a $T$-step rollout archive.</strong> Both students start from $\pi_0$ and fit the saved responses by maximum likelihood without rewards. In this example, endpoint replay cycles over the final two batches to recover the performance of $\pi_T$. Trajectory replay takes one update per batch in chronological order.
+            </p>
+          </div>
+        </div>
+        <div class="analysis-col">
+          <div class="figure-container">
+            <div class="img-wrapper"><img loading="lazy" decoding="async" src="./static/images/maximum_likelihood_replay_mechanism.png" alt="Maximum likelihood replay mechanism"></div>
+            <p class="figure-caption">
+              <strong>Maximum likelihood replay mechanism.</strong> The online policy $\pi_t$ (dashed vermilion) generates batch $D_t$. The student (solid blue) takes one update on $D_t$ to fit $\pi_t$, yielding $\hat\pi_{t+1}$.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
 
