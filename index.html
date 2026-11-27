@@ -677,6 +677,12 @@
           </p>
         </div>
       </div>
+      <div class="figure-container">
+        <center><img loading="lazy" decoding="async" src="./static/images/replay_protocols.png" alt="Two replay protocols for a T-step rollout archive" style="max-width: 70%;"></center>
+        <p class="figure-caption">
+          <strong>Two replay protocols for a $T$-step rollout archive.</strong> Both students start from $\pi_0$ and fit the saved responses by maximum likelihood without rewards. In this example, endpoint replay cycles over the final two batches to recover the performance of $\pi_T$. Trajectory replay takes one update per batch in chronological order.
+        </p>
+      </div>
       <p>
         We begin by investigating whether replaying the original RL updates can recover the training trajectory. We then develop maximum likelihood replay, study the role of the order in which the rollouts are presented, and finally investigate how much of the training history is actually needed to recover the final model's performance.
       </p>
