@@ -582,9 +582,8 @@
 <!-- Floating table of contents (wide screens only) -->
 <nav class="article-contents" aria-label="Contents">
   <span>Contents</span>
-  <a href="#overview">Overview</a>
+  <a href="#overview">Video</a>
   <a href="#abstract">Abstract</a>
-  <a href="#video">Video</a>
   <a href="#setup">Rollout archive</a>
   <a href="#replay">Offline RL replay</a>
   <a href="#max-likelihood">Maximum likelihood replay</a>
@@ -599,13 +598,10 @@
 <section id="overview" class="section section-white" style="padding-top: 0.8rem; padding-bottom: 0.5rem;">
   <div class="container is-max-desktop">
 
-    <div class="figure-container" style="margin: 0;">
-      <center>
-        <img src="./static/images/replay_protocols.png" alt="Two replay protocols for a T-step rollout archive" style="max-width: 70%;">
-      </center>
-      <p class="figure-caption">
-        <strong>Two replay protocols for a $T$-step rollout archive.</strong> Both students start from $\pi_0$ and fit the saved responses by maximum likelihood without rewards. In this example, endpoint replay cycles over the final two batches to recover the performance of $\pi_T$. Trajectory replay takes one update per batch in chronological order.
-      </p>
+    <div class="video-wrapper" id="video">
+      <video controls autoplay muted loop playsinline preload="auto" poster="./static/images/video_poster.jpg">
+        <source src="./static/videos/recovery.mp4" type="video/mp4">
+      </video>
     </div>
   </div>
 </section>
@@ -629,18 +625,6 @@
       <p class="figure-caption">
         <strong>Maximum likelihood replay tracks online MaxRL as offline RL replay drifts.</strong> Panels (a) and (b) show pass@1 on MATH-500 and GSM8K. Panel (c) shows the per-token $\mathrm{KL}(\pi_t\,\|\,\hat\pi_t)$ from the rollout-generating policy to each replayed policy on GSM8K, on a logarithmic scale. On MATH-500, we evaluate maximum likelihood replay and online MaxRL every 100 steps and offline RL replay every 10 steps. IS denotes truncated token-level importance sampling. Filled markers indicate score centering (SC).
       </p>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== VIDEO ==================== -->
-<section class="section section-gray" id="video">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 section-title">Video Overview</h2>
-    <div class="video-wrapper">
-      <video controls muted playsinline preload="metadata" poster="./static/images/video_poster.jpg">
-        <source src="./static/videos/recovery.mp4" type="video/mp4">
-      </video>
     </div>
   </div>
 </section>
